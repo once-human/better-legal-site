@@ -1,20 +1,26 @@
 // components/Layout.js
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 
 export default function Layout({ title, subtitle, children }) {
+  const router = useRouter();
+  const base = router && router.basePath ? router.basePath : '';
   const pageTitle = title ? `${title} · Better` : 'Better';
+
+  // build hrefs that include the basePath so links work on GitHub Pages
+  const href = (path) => `${base}${path}`;
 
   return (
     <div className="app-root">
       <header className="site-header">
         <div className="site-header-inner">
-          <Link href="/" className="brand">
+          <Link href={href('/') || '/'} className="brand">
             <span className="brand-mark">Better</span>
           </Link>
           <nav className="nav-links">
-            <Link href="/privacy-policy">Privacy policy</Link>
-            <Link href="/safety-and-community">Safety & community</Link>
-            <Link href="/account-deletion">Delete account</Link>
+            <Link href={href('/privacy-policy')}>Privacy policy</Link>
+            <Link href={href('/safety-and-community')}>Safety & community</Link>
+            <Link href={href('/account-deletion')}>Delete account</Link>
           </nav>
         </div>
       </header>
